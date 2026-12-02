@@ -1283,7 +1283,6 @@ impl Client {
                 }
             }
 
-            cmd.set_inflight_tracker(tracker);
             cmd.set_response_timeout(request_timeout);
 
             // Clone compression_manager reference only if compression is enabled
@@ -1301,7 +1300,8 @@ impl Client {
             // it, letting that connection suppress false-positive response-wait
             // warnings (#6283).
             cmd.set_is_blocking(is_blocking_cmd);
-            let owned_cmd = cmd.clone();
+            let mut owned_cmd = cmd.clone();
+            owned_cmd.set_inflight_tracker(tracker);
 
             // Captured by the timeout path for watchdog-informed CB decisions.
             let mut timeout_cause: Option<crate::timeout_watchdog::TimeoutCause> = None;

@@ -113,3 +113,6 @@ harness = false
 [[bench]]
 name = "watchdog_register_bench"
 harness = false
+
+[profile.dev]
+debug = "line-tables-only"

@@ -578,27 +578,36 @@ fn test_all_subscription_types_survive_failover() {
             ),
         );
 
-        subscribe_and_wait(
-            &setup.synchronizer,
-            std::slice::from_ref(&exact_channel),
-            PubSubSubscriptionKind::Exact,
-            SUBSCRIPTION_TIMEOUT,
-        )
-        .await;
-        subscribe_and_wait(
-            &setup.synchronizer,
-            std::slice::from_ref(&pattern),
-            PubSubSubscriptionKind::Pattern,
-            SUBSCRIPTION_TIMEOUT,
-        )
-        .await;
-        subscribe_and_wait(
-            &setup.synchronizer,
-            std::slice::from_ref(&sharded_channel),
-            PubSubSubscriptionKind::Sharded,
-            SUBSCRIPTION_TIMEOUT,
-        )
-        .await;
+        assert!(
+            subscribe_and_wait(
+                &setup.synchronizer,
+                std::slice::from_ref(&exact_channel),
+                PubSubSubscriptionKind::Exact,
+                SUBSCRIPTION_TIMEOUT,
+            )
+            .await,
+            "initial subscription was not established"
+        );
+        assert!(
+            subscribe_and_wait(
+                &setup.synchronizer,
+                std::slice::from_ref(&pattern),
+                PubSubSubscriptionKind::Pattern,
+                SUBSCRIPTION_TIMEOUT,
+            )
+            .await,
+            "initial subscription was not established"
+        );
+        assert!(
+            subscribe_and_wait(
+                &setup.synchronizer,
+                std::slice::from_ref(&sharded_channel),
+                PubSubSubscriptionKind::Sharded,
+                SUBSCRIPTION_TIMEOUT,
+            )
+            .await,
+            "initial subscription was not established"
+        );
 
         let subs_before = setup.get_subscriptions_by_address();
 
@@ -616,59 +625,31 @@ fn test_all_subscription_types_survive_failover() {
             "Replica should become primary after failover"
         );
 
-        wait_for_pubsub_state(
-            &setup.synchronizer,
-            PubSubSubscriptionKind::Exact,
-            &HashSet::from([exact_channel.clone()]),
-            true,
-            RESUBSCRIPTION_TIMEOUT,
-        )
-        .await;
-        wait_for_pubsub_state(
-            &setup.synchronizer,
-            PubSubSubscriptionKind::Pattern,
-            &HashSet::from([pattern.clone()]),
-            true,
-            RESUBSCRIPTION_TIMEOUT,
-        )
-        .await;
-        wait_for_pubsub_state(
-            &setup.synchronizer,
-            PubSubSubscriptionKind::Sharded,
-            &HashSet::from([sharded_channel.clone()]),
-            true,
-            RESUBSCRIPTION_TIMEOUT,
-        )
-        .await;
-
-        let subs_after = setup.get_subscriptions_by_address();
-
-        let (exact_changed, _, exact_not_found) = verify_subscription_addresses_changed(
-            &subs_before,
-            &subs_after,
-            &[exact_channel],
-            PubSubSubscriptionKind::Exact,
-        );
-        let (pattern_changed, _, pattern_not_found) = verify_subscription_addresses_changed(
-            &subs_before,
-            &subs_after,
-            &[pattern],
-            PubSubSubscriptionKind::Pattern,
-        );
-        let (sharded_changed, _, sharded_not_found) = verify_subscription_addresses_changed(
-            &subs_before,
-            &subs_after,
-            &[sharded_channel],
-            PubSubSubscriptionKind::Sharded,
-        );
-
-        assert_eq!(exact_not_found, 0, "Exact subscription should be found");
-        assert_eq!(pattern_not_found, 0, "Pattern subscription should be found");
-        assert_eq!(sharded_not_found, 0, "Sharded subscription should be found");
-
-        assert_eq!(exact_changed, 1, "Exact subscription should have moved");
-        assert_eq!(pattern_changed, 1, "Pattern subscription should have moved");
-        assert_eq!(sharded_changed, 1, "Sharded subscription should have moved");
+        // The subscribed channel set is unchanged across failover. Wait for each
+        // subscription's actual address to change before declaring reconciliation done.
+        let subscriptions = [
+            (PubSubSubscriptionKind::Exact, exact_channel),
+            (PubSubSubscriptionKind::Pattern, pattern),
+            (PubSubSubscriptionKind::Sharded, sharded_channel),
+        ];
+        tokio::time::timeout(RESUBSCRIPTION_TIMEOUT, async {
+            loop {
+                let after = setup.get_subscriptions_by_address();
+                if subscriptions.iter().all(|(kind, channel)| {
+                    verify_subscription_addresses_changed(
+                        &subs_before,
+                        &after,
+                        std::slice::from_ref(channel),
+                        *kind,
+                    ) == (1, 0, 0)
+                }) {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(100)).await;
+            }
+        })
+        .await
+        .expect("all three subscription types must move to the new primary");
 
         glide_logger::log_info(
             LOG_PREFIX,

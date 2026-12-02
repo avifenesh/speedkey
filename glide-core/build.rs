@@ -2,6 +2,14 @@
 
 #[cfg(feature = "proto")]
 fn build_protobuf() {
+    const SCHEMAS: [&str; 3] = [
+        "src/protobuf/command_request.proto",
+        "src/protobuf/response.proto",
+        "src/protobuf/connection_request.proto",
+    ];
+    for schema in SCHEMAS {
+        println!("cargo:rerun-if-changed={schema}");
+    }
     let customization_options = protobuf_codegen::Customize::default()
         .lite_runtime(false)
         .tokio_bytes(true)
@@ -9,15 +17,15 @@ fn build_protobuf() {
     protobuf_codegen::Codegen::new()
         .cargo_out_dir("protobuf")
         .include("src")
-        .input("src/protobuf/command_request.proto")
-        .input("src/protobuf/response.proto")
-        .input("src/protobuf/connection_request.proto")
+        .inputs(SCHEMAS)
         .customize(customization_options)
         .out_dir("src/generated")
         .run_from_script();
 }
 
 fn main() {
+    println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-env-changed=VALKEY_GLIDE_DNS_TESTS_ENABLED");
     #[cfg(feature = "proto")]
     build_protobuf();
 

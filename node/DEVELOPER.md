@@ -124,6 +124,12 @@ Before starting this step, make sure you've installed all software requirments.
 
     Once building completed, you'll find the compiled JavaScript code in the`./build-ts` folder.
 
+For local Rust work on both `glide-core` and `node/rust-client`, set a shared target directory once in the shell that runs Cargo. Both manifests keep their own lockfile. Cargo reuses artifacts where the target, profile, features and dependency versions match.
+
+```bash
+export CARGO_TARGET_DIR="$(git rev-parse --show-toplevel)/target"
+```
+
 4. Run tests:
     1. Ensure that you have installed server and valkey-cli on your host. You can download Valkey at the following link: [Valkey Download page](https://valkey.io/download/).
     2. Execute the following commands from the node folder:

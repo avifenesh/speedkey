@@ -10,6 +10,8 @@ on:
             - release-*
             - v*
         paths:
+            - glide-core/build.rs
+            - glide-core/.config/nextest.toml
             - glide-core/**/Cargo.toml
             - glide-core/src/**
             - glide-core/tests/**
@@ -25,6 +27,8 @@ on:
             - .github/workflows/create-test-matrices/action.yml
     pull_request:
         paths:
+            - glide-core/build.rs
+            - glide-core/.config/nextest.toml
             - glide-core/**/Cargo.toml
             - glide-core/src/**
             - glide-core/tests/**
@@ -74,6 +78,8 @@ concurrency:
 
 env:
     CARGO_TERM_COLOR: always
+    CARGO_INCREMENTAL: "0"
+    CARGO_PROFILE_DEV_DEBUG: "0"
 
 run-name:
     # Set custom name if job is started manually and name is given
@@ -94,10 +100,15 @@ jobs:
               with:
                   version: "25.1"
                   repo-token: ${{ secrets.GITHUB_TOKEN }}
+            - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+              with:
+                  tool: cargo-nextest
             - name: Compile core test targets
-              run: cargo test --tests --no-run
+              run: cargo nextest run --locked --tests --no-run
             - name: Test compression compatibility
-              run: cargo test --test test_compression
+              run: cargo nextest run --locked --test test_compression --profile ci
+            - name: Run core doc tests
+              run: cargo test --locked --doc
 
     get-matrices:
         runs-on: ubuntu-latest
