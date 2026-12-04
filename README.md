@@ -15,7 +15,7 @@ This is the client layer for [glide-mq](https://github.com/avifenesh/glide-mq). 
 npm install @avifen/speedkey
 ```
 
-> From the next npm release the package is `@avifen/speedkey`. The old name, `@glidemq/speedkey`, stays on npm at 0.4.2, its last published version.
+> The npm package is `@avifen/speedkey` from 0.4.3. The old name, `@glidemq/speedkey`, stays on npm at 0.4.2, its last published version.
 
 Requires [valkey-bundle](https://hub.docker.com/r/valkey/valkey-bundle) for Search, JSON, and Bloom module support:
 ```bash

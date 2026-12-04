@@ -2,7 +2,7 @@
 
 Valkey/Redis client with direct NAPI bindings based on [valkey-glide](https://github.com/valkey-io/valkey-glide) core. No IPC socket - Rust talks directly to Node.js via NAPI.
 
-From the next npm release this package is `@avifen/speedkey`. The old name, `@glidemq/speedkey`, stays on npm at 0.4.2, its last published version.
+This package is `@avifen/speedkey` from 0.4.3. The old name, `@glidemq/speedkey`, stays on npm at 0.4.2, its last published version.
 
 Interim package - will be replaced by the official valkey-glide Node.js client once it ships formal Search, JSON, and Bloom module support.
 
