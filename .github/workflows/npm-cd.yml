@@ -266,15 +266,15 @@ jobs:
 
                   # For darwin arm we just build native
                   elif [[ "${{ matrix.TARGET }}" == "aarch64-apple-darwin" ]]; then
-                    napi build --release --strip --platform --js ../build-ts/native.js --dts ../build-ts/native.d.ts --js-package-name @glidemq/speedkey $npm_config_build_flags
+                    napi build --release --strip --platform --js ../build-ts/native.js --dts ../build-ts/native.d.ts --js-package-name @avifen/speedkey $npm_config_build_flags
 
                   # For Windows MSVC builds
                   elif [[ "${{ matrix.TARGET }}" == *"windows"* ]]; then
-                    napi build --platform --release --strip --target "${{ matrix.TARGET }}" --js ../build-ts/native.js --dts ../build-ts/native.d.ts --js-package-name @glidemq/speedkey $npm_config_build_flags
+                    napi build --platform --release --strip --target "${{ matrix.TARGET }}" --js ../build-ts/native.js --dts ../build-ts/native.d.ts --js-package-name @avifen/speedkey $npm_config_build_flags
 
                   # For macos x86 we build on mac darwin, since mac allow that easily, for musl we use zig
                   else
-                    napi build --platform --release $additional_param --strip --target "${{ matrix.TARGET }}" --js ../build-ts/native.js --dts ../build-ts/native.d.ts --js-package-name @glidemq/speedkey $npm_config_build_flags
+                    napi build --platform --release $additional_param --strip --target "${{ matrix.TARGET }}" --js ../build-ts/native.js --dts ../build-ts/native.d.ts --js-package-name @avifen/speedkey $npm_config_build_flags
                   fi
 
                   # Create directory for this target's node file
@@ -344,7 +344,7 @@ jobs:
               with:
                   node-version: latest
                   registry-url: "https://registry.npmjs.org"
-                  scope: "@glidemq"
+                  scope: "@avifen"
                   cache: "npm"
                   cache-dependency-path: node/package.json
 
@@ -567,7 +567,7 @@ jobs:
                     echo "Waiting for: ${pending[*]}"
                     sleep 15
                   done
-                  until [[ "$(npm view "@glidemq/speedkey@${NPM_TAG}" version 2>/dev/null)" == "$VERSION" ]]; do
+                  until [[ "$(npm view "@avifen/speedkey@${NPM_TAG}" version 2>/dev/null)" == "$VERSION" ]]; do
                     if (( SECONDS >= deadline )); then
                       echo "::error::dist-tag ${NPM_TAG} does not resolve to ${VERSION} after 15 minutes"; exit 1
                     fi
@@ -674,7 +674,7 @@ jobs:
               shell: bash
               working-directory: utils/release-candidate-testing/node
               run: |
-                  npm install @glidemq/speedkey@${{ needs.get-build-parameters.outputs.npm_tag }} --save
+                  npm install @avifen/speedkey@${{ needs.get-build-parameters.outputs.npm_tag }} --save
                   npm run build:utils
                   npm test
 
@@ -682,8 +682,8 @@ jobs:
               if: ${{ matrix.build_type == 'windows' }}
               shell: bash
               run: |
-                  npm install @glidemq/speedkey@${{ needs.get-build-parameters.outputs.npm_tag }}
-                  node -e "const s = require('@glidemq/speedkey'); console.log('speedkey loaded, exports:', Object.keys(s).length)"
+                  npm install @avifen/speedkey@${{ needs.get-build-parameters.outputs.npm_tag }}
+                  node -e "const s = require('@avifen/speedkey'); console.log('speedkey loaded, exports:', Object.keys(s).length)"
 
     cleanup-artifacts:
         needs: [test-published-release, get-build-parameters]
@@ -740,7 +740,7 @@ jobs:
                   }
 
                   # Main package
-                  attempt_deprecate "@glidemq/speedkey@${VERSION}" "${DEPRECATION_MESSAGE}" || echo "@glidemq/speedkey@${VERSION}" >> "$FAILED_FILE"
+                  attempt_deprecate "@avifen/speedkey@${VERSION}" "${DEPRECATION_MESSAGE}" || echo "@avifen/speedkey@${VERSION}" >> "$FAILED_FILE"
 
                   # Platform packages
                   MATRIX_JSON='${{ needs.get-build-parameters.outputs.platform_matrix }}'
@@ -773,7 +773,7 @@ jobs:
                         additional_suffix="-gnu"
                       fi
                       
-                      package_name="@glidemq/speedkey-${os}-${arch}${additional_suffix}"
+                      package_name="@avifen/speedkey-${os}-${arch}${additional_suffix}"
                       attempt_deprecate "${package_name}@${VERSION}" "${DEPRECATION_MESSAGE}" || echo "${package_name}@${VERSION}" >> "$FAILED_FILE"
                     else
                       echo "Warning: Incomplete data in matrix object, cannot form package name. Object: $target_json_line"

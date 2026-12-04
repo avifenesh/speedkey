@@ -13,7 +13,7 @@
     "author": "",
     "license": "Apache-2.0",
     "dependencies": {
-        "@glidemq/speedkey": "latest",
+        "@avifen/speedkey": "latest",
         "typescript": "^5"
     },
     "devDependencies": {

@@ -303,8 +303,8 @@ jobs:
               run: |
                   cd depend-on-glide-package
                   yarn install --immutable
-                  rm -rf node_modules/@glidemq/speedkey/build-ts/*
-                  cp -r ../../build-ts ./node_modules/@glidemq/speedkey/
+                  rm -rf node_modules/@avifen/speedkey/build-ts/*
+                  cp -r ../../build-ts ./node_modules/@avifen/speedkey/
                   yarn run build
                   cd ../depend-on-glide-dependent
                   yarn install --immutable

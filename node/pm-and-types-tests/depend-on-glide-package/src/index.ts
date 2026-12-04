@@ -3,7 +3,7 @@ import {
     GlideClient,
     GlideClientConfiguration,
     Script,
-} from "@glidemq/speedkey";
+} from "@avifen/speedkey";
 import winston from "winston";
 
 /**

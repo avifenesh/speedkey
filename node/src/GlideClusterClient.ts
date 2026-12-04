@@ -725,7 +725,7 @@ export class GlideClusterClient extends BaseClient {
      * @example
      * ```typescript
      * // Connecting to a Cluster
-     * import { GlideClusterClient, GlideClusterClientConfiguration } from '@glidemq/speedkey';
+     * import { GlideClusterClient, GlideClusterClientConfiguration } from '@avifen/speedkey';
      *
      * const client = await GlideClusterClient.createClient({
      *   addresses: [

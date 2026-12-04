@@ -446,7 +446,7 @@ describe("Circular Dependency Fix", () => {
 
     it("should handle the Jest mock pattern without throwing TypeError", () => {
         expect(() => {
-            const actualModule = jest.requireActual("@glidemq/speedkey");
+            const actualModule = jest.requireActual("@avifen/speedkey");
             const mockDefinition = {
                 ...actualModule,
                 GlideClusterClient: {
@@ -475,7 +475,7 @@ describe("Circular Dependency Fix", () => {
             const {
                 GlideClusterClient,
                 TimeoutError,
-            } = require("@glidemq/speedkey");
+            } = require("@avifen/speedkey");
 
             expect(GlideClusterClient).toBeDefined();
             expect(TimeoutError).toBeDefined();

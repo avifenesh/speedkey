@@ -1,7 +1,7 @@
 # speedkey
 
-[![npm](https://img.shields.io/npm/v/@glidemq/speedkey)](https://www.npmjs.com/package/@glidemq/speedkey)
-[![license](https://img.shields.io/npm/l/@glidemq/speedkey)](https://github.com/avifenesh/speedkey/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/@avifen/speedkey)](https://www.npmjs.com/package/@avifen/speedkey)
+[![license](https://img.shields.io/npm/l/@avifen/speedkey)](https://github.com/avifenesh/speedkey/blob/main/LICENSE)
 
 Valkey/Redis client with direct NAPI bindings based on [valkey-glide](https://github.com/valkey-io/valkey-glide) core. No IPC socket - Rust talks directly to Node.js via NAPI.
 
@@ -12,8 +12,10 @@ This is the client layer for [glide-mq](https://github.com/avifenesh/glide-mq). 
 ## Install
 
 ```bash
-npm install @glidemq/speedkey
+npm install @avifen/speedkey
 ```
+
+> From the next npm release the package is `@avifen/speedkey`. The old name, `@glidemq/speedkey`, stays on npm at 0.4.2, its last published version.
 
 Requires [valkey-bundle](https://hub.docker.com/r/valkey/valkey-bundle) for Search, JSON, and Bloom module support:
 ```bash
@@ -68,7 +70,7 @@ import {
   GlideJson,
   GlideFt,
   GlideBf,
-} from "@glidemq/speedkey";
+} from "@avifen/speedkey";
 
 // Standalone
 const client = await GlideClient.createClient({

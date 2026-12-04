@@ -1,5 +1,5 @@
 {
-    "name": "@glidemq/speedkey",
+    "name": "@avifen/speedkey",
     "description": "Valkey/Redis client with direct NAPI bindings based on valkey-glide core",
     "main": "build-ts/index.js",
     "module": "build-ts/index.js",

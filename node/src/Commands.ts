@@ -142,7 +142,7 @@ export type SetOptions = (
      * @example
      * ```javascript
      *
-     *  import {TimeUnit} from "@glidemq/speedkey";
+     *  import {TimeUnit} from "@avifen/speedkey";
      *
      *  await client.set(key, JSON.stringify(key), {
      *   expiry: {
