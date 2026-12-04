@@ -763,7 +763,7 @@ jobs:
                     # Extract details from the matrix JSON object for each platform
                     os=$(echo "$target_json_line" | jq -r '.NAMED_OS // empty')
                     arch=$(echo "$target_json_line" | jq -r '.ARCH // empty')
-                    build_type=$(echo "$target_json_line" | jq -r '.build_type // empty') # build_type is used to determine -gnu or -musl suffix
+                    build_type=$(echo "$target_json_line" | jq -r '.build_type // empty') # build_type is used to determine the -gnu, -musl or -msvc suffix
 
                     if [[ -n "$os" && -n "$arch" && -n "$build_type" ]]; then
                       additional_suffix=""
@@ -771,6 +771,8 @@ jobs:
                         additional_suffix="-musl"
                       elif [[ "$build_type" == "gnu" ]]; then
                         additional_suffix="-gnu"
+                      elif [[ "$build_type" == "windows" ]]; then
+                        additional_suffix="-msvc"
                       fi
                       
                       package_name="@avifen/speedkey-${os}-${arch}${additional_suffix}"
