@@ -11,6 +11,8 @@ This is the client layer for [glide-mq](https://github.com/avifenesh/glide-mq). 
 
 ## Install
 
+> **`@avifen/speedkey` is not on npm yet.** For now run `npm install @glidemq/speedkey` (0.4.2) and import from `@glidemq/speedkey`.
+
 ```bash
 npm install @avifen/speedkey
 ```
