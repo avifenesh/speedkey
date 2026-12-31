@@ -119,10 +119,10 @@
         ]
     },
     "overrides": {
-        "minimatch@>=7.0.0 <11.0.1": "^11.0.10",
-        "glob@>=8.0.0 <=14.0.5": "^14.0.6",
+        "minimatch@>=7.0.0 <11.0.25": "^11.0.25",
+        "glob@>=8.0.0 <15.0.14": "^15.0.14",
         "typedoc": {
-            "minimatch": "^11.0.10"
+            "minimatch": "^11.0.25"
         },
         "replace": {
             "minimatch": "3.1.5"
@@ -132,7 +132,7 @@
         "jest-config": {
             "deepmerge": "4.1.2"
         },
-        "js-yaml@<4.2.0": "^4.2.0"
+        "js-yaml@<4.3.3": "^4.3.3"
     },
     "publishConfig": {
         "registry": "https://registry.npmjs.org/",
